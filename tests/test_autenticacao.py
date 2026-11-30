@@ -118,3 +118,20 @@ class TestConteudo(unittest.TestCase):
             resposta = cliente.get("/Telas/noticias.html")
             self.assertEqual(resposta.status_code, 200)
             self.assertIn("&lt;script&gt;", resposta.get_data(as_text=True))
+
+    def test_elenco_japao_exibe_26_fichas_clicaveis(self):
+        cliente = app.test_client()
+        resposta = cliente.get("/Telas/elenco.html")
+        html = resposta.get_data(as_text=True)
+        self.assertEqual(resposta.status_code, 200)
+        self.assertEqual(html.count('class="card atleta-card atleta-link"'), 26)
+        self.assertIn("Giseli (Gisele)", html)
+        self.assertIn('href="/Telas/elenco/1.html"', html)
+
+        ficha = cliente.get("/Telas/elenco/1.html")
+        ficha_html = ficha.get_data(as_text=True)
+        self.assertEqual(ficha.status_code, 200)
+        self.assertIn("Lorena", ficha_html)
+        self.assertIn("Kansas City (EUA)", ficha_html)
+        self.assertIn("Resumo biográfico ainda não cadastrado.", ficha_html)
+        self.assertEqual(cliente.get("/Telas/elenco/27.html").status_code, 404)

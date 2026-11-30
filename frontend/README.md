@@ -59,7 +59,9 @@ A interface inclui menu móvel compacto, histórico expansível e envio de fotos
 
 O rodapé principal tem Ajuda, Suporte, Privacidade e Versão 1.0.0. Os botões abrem informações em janelas acessíveis, fechadas pelo botão ou pela tecla Escape. Suporte apresenta orientações de solução de problemas; não há canal de contato configurado.
 
-O elenco tem atualização manual, com data e fontes da CBF informadas na página.
+O elenco do jogo contra o Japão é mantido em `backend/dados/elenco_japao.json`.
+Cada atleta abre uma ficha própria; números, idades, fotos e biografias devem ser
+preenchidos nesse cadastro quando houver dados confirmados.
 
 ## Papel da inicial e de Notícias
 

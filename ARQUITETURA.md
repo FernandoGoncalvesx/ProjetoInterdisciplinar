@@ -155,12 +155,11 @@ Esses testes não comprovam a qualidade visual do modelo real.
 
 ## Recorte e enquadramento automático
 
-O modelo padrão é `birefnet-portrait`, com descontaminação das bordas e margem
+O modelo utilizado é `birefnet-portrait`, com descontaminação das bordas e margem
 para preservar detalhes semitransparentes. O primeiro uso baixa o novo modelo.
 O arquivo tem aproximadamente 973 MB e o processamento em CPU pode ser demorado.
-Para comparar com o anterior, defina `REMBG_MODEL=u2net_human_seg` antes de iniciar
-o servidor; reinicie o processo após trocar essa variável. Compare as mesmas
-fotos e o tempo de resposta antes de escolher um modelo para produção.
+O BiRefNet Portrait é o único modelo de remoção de fundo. O cache utiliza
+`REMBG_HOME` (por padrão, `backend/cache_modelos`).
 
 `frontend/js/pose-worker.js` usa MediaPipe Tasks Vision 0.10.32 e Pose Landmarker
 Lite em um Web Worker. A biblioteca/WASM vêm do jsDelivr e o modelo do Google

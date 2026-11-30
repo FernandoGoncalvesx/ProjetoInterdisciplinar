@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set descricao = "Ficha de " ~ atleta.nome ~ ", jogadora da Seleção Brasileira." %}
+{% block titulo_pagina %}{{ atleta.nome }}{% endblock %}
+{% block conteudo %}
+<section class="secao container" aria-labelledby="atleta-titulo">
+    <a class="retorno" href="/Telas/elenco.html">Voltar ao elenco</a>
+    <article class="card atleta-detalhe">
+        {% if atleta.imagem_url %}
+        <img class="atleta-foto" src="{{ atleta.imagem_url }}" alt="Foto de {{ atleta.nome }}">
+        {% else %}
+        <div class="atleta-foto atleta-foto-vazia" role="img" aria-label="Foto de {{ atleta.nome }} ainda não cadastrada">
+            {{ atleta.nome[:1] }}
+        </div>
+        {% endif %}
+        <div class="atleta-detalhe-conteudo">
+            <h2 id="atleta-titulo">{{ atleta.nome }}</h2>
+            <dl class="atleta-informacoes">
+                <div><dt>Número</dt><dd>{{ atleta.numero_camisa if atleta.numero_camisa else "—" }}</dd></div>
+                <div><dt>Posição</dt><dd>{{ atleta.posicao }}</dd></div>
+                <div><dt>Idade</dt><dd>{{ atleta.idade if atleta.idade else "Não informada" }}</dd></div>
+                <div><dt>Clube atual</dt><dd>{{ atleta.clube }}</dd></div>
+            </dl>
+            <section class="atleta-historia" aria-labelledby="historia-atleta-titulo">
+                <h3 id="historia-atleta-titulo">História</h3>
+                <p>{{ atleta.historia or "Resumo biográfico ainda não cadastrado." }}</p>
+            </section>
+        </div>
+    </article>
+</section>
+{% endblock %}

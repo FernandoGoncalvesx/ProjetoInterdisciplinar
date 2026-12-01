@@ -53,11 +53,12 @@ CREATE TABLE IF NOT EXISTS proximos_jogos (
 
 CREATE TABLE IF NOT EXISTS noticias (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(200) NOT NULL,
+    titulo VARCHAR(200) NOT NULL UNIQUE,
     autor VARCHAR(100) NOT NULL,
     -- Guarda o endereço da imagem, não os bytes do arquivo.
     imagem_url VARCHAR(500) NULL,
-    texto TEXT NOT NULL
+    texto TEXT NOT NULL,
+    tempo_busca TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- A chave composta impede repetir o mesmo par notícia/jogadora.

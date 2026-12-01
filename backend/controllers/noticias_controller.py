@@ -36,12 +36,3 @@ def api_crawler():
 def texto_noticia(texto):
     # Notícias antigas armazenam quebras como HTML; todo o restante continua escapado.
     return re.sub(r"<br\s*/?>", "\n", texto or "", flags=re.IGNORECASE)
-
-
-@noticias.get("/api/noticias")
-def api_noticias():
-    try:
-        return jsonify(listar_noticias())
-    except (ErroBanco, ValueError):
-        current_app.logger.exception("Erro ao consultar notícias")
-        return jsonify(erro="Não foi possível consultar as notícias"), 503

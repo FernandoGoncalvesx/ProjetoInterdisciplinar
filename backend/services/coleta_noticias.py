@@ -4,7 +4,7 @@ import logging
 import mimetypes
 from pathlib import Path
 
-from backend.models.noticia import noticia_existe, salvar_se_nova
+from backend.models.noticia import noticia_existe, salvar_se_nova, timer_busca
 
 from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
@@ -45,6 +45,11 @@ def _baixar_imagem(page, imagem_url):
 
 
 def crawler_noticias ():
+    #Verifica se a última busca não foi feita recentemente
+    #Bloqueia requisições múltiplas e mantem o banco de dados atualizado a cada 7 dias
+    if(timer_busca() == False):
+        return {"mensagem": "As notícias já estão atualizadas. Dentro de 7 dias elas serão atualizadas novamente"}
+    
     #Seta os valores padrões para a busca inicial de links das notícias
     url_noticias = 'https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina-principal'
     pref_links = '/selecao-brasileira/noticias/selecao-feminina-principal/a'
@@ -62,7 +67,7 @@ def crawler_noticias ():
                 "(elementos) => [...new Set(elementos.map(a => a.getAttribute('href')))]"
             )
 
-            #Percorre cada link para extrais os dados da notícia, como título, autor, imagem e texto
+            #Percorre cada link para extrair os dados da notícia, como título, autor, imagem e texto
             for link in links:
                 page.goto("https://www.cbf.com.br" + link, wait_until="domcontentloaded", timeout=30000)
 
@@ -98,7 +103,3 @@ def crawler_noticias ():
         finally:
             browser.close()
         return {"mensagem": "Crawler finalizado e notícias salvas no banco de dados."}
-
-
-if __name__ == "__main__":
-    print(crawler_noticias()["mensagem"])

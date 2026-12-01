@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% set descricao = "Publicações sobre a Seleção Brasileira Feminina." %}
-{% block recursos_pagina %}<link rel="stylesheet" href="/css/noticias.css"><script src="/js/noticias.js" defer></script>{% endblock %}
+{% block recursos_pagina %}
+<link rel="stylesheet" href="/css/noticias.css"><script src="/js/noticias.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close" />
+{% endblock %}
 {% block conteudo %}
 <section class="secao container" aria-labelledby="noticias-titulo">
 <div class="secao-cabecalho"><h2 id="noticias-titulo">Notícias</h2></div>
@@ -28,7 +31,9 @@
 <a class="link-secao" href="https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina-principal">Acompanhar notícias na CBF</a>
 <dialog id="detalhes-noticia" class="news-dialog" aria-labelledby="detalhes-titulo">
 <div class="card">
-<div class="dialogo-cabecalho"><h2 id="detalhes-titulo"></h2><button type="button" class="btn-close" aria-label="Fechar notícia">Fechar</button></div>
+<div class="dialogo-cabecalho"><h2 id="detalhes-titulo"></h2><button type="button" class="btn-close" aria-label="Fechar notícia"><span class="material-symbols-outlined">
+close
+</span></button></div>
 <img id="img-noticia" class="card-img-top" alt="" hidden>
 <div id="detalhes-texto" class="texto-noticia"></div>
 </div>

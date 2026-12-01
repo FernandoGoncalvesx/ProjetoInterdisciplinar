@@ -2,7 +2,7 @@
 {% set descricao = "Jogadoras relacionadas ao próximo jogo da Seleção Brasileira contra o Japão." %}
 {% block conteudo %}
 <section class="secao container" aria-labelledby="elenco-titulo">
-<div class="secao-cabecalho"><h2 id="elenco-titulo">Brasil x Japão</h2></div>
+<div class="secao-cabecalho"><h2 id="elenco-titulo">Elenco</h2></div>
 <div class="elenco-grade elenco-selecao">
 {% for atleta in jogadoras %}
 <a class="card atleta-card atleta-link" href="/Telas/elenco/{{ loop.index }}.html" aria-label="Ver ficha de {{ atleta.nome }}">

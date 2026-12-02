@@ -1,5 +1,12 @@
 {# LAYOUT COMPARTILHADO #}
 {% extends "base.html" %}
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/proximos_jogos.css?v=paginas1">
+{% endblock %}
+{% block recursos_pagina %}
+<script src="/js/proximos_jogos.js?v=paginas1" defer></script>
+{% endblock %}
+
 {% set descricao = "Confira a agenda, os placares e os resultados da equipe." %}
 {% set situacoes = {'TBD': 'Placar não disponível', 'NS': 'Agendado', '1H': 'Primeiro tempo', 'HT': 'Intervalo', '2H': 'Segundo tempo', 'ET': 'Prorrogação', 'BT': 'Intervalo da prorrogação', 'P': 'Pênaltis', 'FT': 'Encerrado', 'AET': 'Encerrado após prorrogação', 'PEN': 'Encerrado nos pênaltis', 'SUSP': 'Suspenso', 'INT': 'Interrompido', 'PST': 'Adiado', 'CANC': 'Cancelado', 'ABD': 'Abandonado', 'AWD': 'Resultado administrativo', 'WO': 'W.O.', 'LIVE': 'Em andamento'} %}
 {% macro cartao_jogo(jogo) %}

@@ -58,6 +58,8 @@ CREATE TABLE IF NOT EXISTS noticias (
     -- Guarda o endereço da imagem, não os bytes do arquivo.
     imagem_url VARCHAR(500) NULL,
     texto TEXT NOT NULL,
+    publicado_em DATETIME NULL,
+    fonte_url VARCHAR(1000) NULL,
     tempo_busca TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

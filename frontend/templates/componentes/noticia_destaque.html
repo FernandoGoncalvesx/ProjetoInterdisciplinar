@@ -1,0 +1,17 @@
+{% if destaque %}
+<article class="card noticia-destaque">
+    {% if destaque.imagem_url and destaque.imagem_url.startswith('/assets/noticias/') %}
+    <img src="{{ destaque.imagem_url }}" alt="" width="640" height="360" loading="lazy">
+    {% endif %}
+    <h3>{{ destaque.titulo }}</h3>
+    {% if destaque.publicado_em %}<p class="data-noticia">Publicado em <time datetime="{{ destaque.publicado_em.isoformat() }}">{{ destaque.publicado_em.strftime('%d/%m/%Y às %H:%M') }}</time></p>{% else %}<p>Última notícia cadastrada · data de publicação não informada.</p>{% endif %}
+    {% set resumo = (destaque.texto or '') | texto_noticia %}
+    <p>{{ resumo[:220] }}{% if resumo|length > 220 %}…{% endif %}</p>
+    {% if destaque.fonte_url and destaque.fonte_url.startswith('https://www.cbf.com.br/') %}
+    <a class="link-secao" href="{{ destaque.fonte_url }}">Ler notícia na CBF</a>
+    {% else %}<a class="link-secao" href="/Telas/noticias.html#noticia-{{ destaque.id }}">Ver notícia na lista</a>{% endif %}
+</article>
+{% else %}
+<p>Ainda não há notícia disponível. Consulte as publicações da seleção na CBF.</p>
+<a class="link-secao" href="https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina-principal">Ver notícias na CBF</a>
+{% endif %}

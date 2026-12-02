@@ -1,4 +1,11 @@
 {% extends "base.html" %}
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/detalhe_atleta.css?v=paginas1">
+{% endblock %}
+{% block recursos_pagina %}
+<script src="/js/detalhe_atleta.js?v=paginas1" defer></script>
+{% endblock %}
+
 {% set descricao = "Ficha de " ~ atleta.nome ~ ", jogadora da Seleção Brasileira." %}
 {% block titulo_pagina %}{{ atleta.nome }}{% endblock %}
 {% block conteudo %}

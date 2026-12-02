@@ -1,5 +1,12 @@
 {# LAYOUT COMPARTILHADO #}
 {% extends "base.html" %}
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/inicio.css?v=destaque1">
+{% endblock %}
+{% block recursos_pagina %}
+<script src="/js/inicio.js?v=destaque1" defer></script>
+{% endblock %}
+
 {% set descricao = "Notícias, elenco, jogos e história da Seleção Feminina Brasileira." %}
 
 {# INÍCIO DO CONTEÚDO DA PÁGINA #}
@@ -15,8 +22,9 @@
 <div class="secao container resumo-inicial">
 <section aria-labelledby="noticias-inicio">
     <div class="secao-cabecalho"><h2 id="noticias-inicio">Comunicados oficiais</h2></div>
-    <p>Acompanhe convocações e atualizações da Seleção Brasileira Feminina.</p>
-    <a class="link-secao" href="/Telas/noticias.html">Ver fonte oficial</a>
+    <div id="noticia-destaque">{% include "componentes/noticia_destaque.html" %}</div>
+    <p id="destaque-status" role="status"></p>
+    <a class="link-secao" href="/Telas/noticias.html">Ver todas as notícias</a>
 </section>
 <section aria-labelledby="jogo-inicio">
     <div class="secao-cabecalho"><h2 id="jogo-inicio">Próximo jogo</h2></div>

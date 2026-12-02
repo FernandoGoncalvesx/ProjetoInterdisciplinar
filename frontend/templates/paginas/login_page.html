@@ -1,9 +1,14 @@
 {% extends "base.html" %}
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/login.css?v=paginas1">
+{% endblock %}
+{% block recursos_pagina %}
+<script src="/js/login.js?v=paginas1" defer></script>
+{% endblock %}
+
 {% set descricao = "Acesso à conta do portal da Seleção Feminina Brasileira." %}
 {% block titulo_pagina %}{{ "Minha conta" if session.usuario_id else "Entrar" }}{% endblock %}
-{% block recursos_pagina %}
-    {% if not session.usuario_id %}<script src="/js/login.js" defer></script>{% endif %}
-{% endblock %}
+
 
 {% block conteudo %}
 <div class="container secao">

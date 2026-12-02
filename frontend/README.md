@@ -1,68 +1,32 @@
 # Frontend: onde editar
 
-```text
-frontend/
-├── assets/                     # Logo e ícone
-├── css/
-│   ├── base.css                # Estilos compartilhados
-│   └── tema.css                # Identidade visual
-├── js/
-│   └── portal.js               # Menu, fotos e rodapé
-└── templates/
-    ├── base.html               # Estrutura comum e topo das páginas
-    ├── componentes/            # Menu e rodapé
-    └── paginas/                # Conteúdo específico das seis páginas
-```
+Cada template em `templates/paginas/` carrega seu próprio CSS e JavaScript.
 
-## Alterar uma página
+| Página | CSS | JavaScript |
+| --- | --- | --- |
+| Inicial | `css/inicio.css` | `js/inicio.js` |
+| Notícias | `css/noticias.css` | `js/noticias.js` |
+| Elenco | `css/elenco.css` | `js/elenco.js` |
+| Detalhe da atleta | `css/detalhe_atleta.css` | `js/detalhe_atleta.js` |
+| Jogos | `css/proximos_jogos.css` | `js/proximos_jogos.js` |
+| História | `css/historia.css` | `js/historia.js` |
+| Login e conta | `css/login.css` | `js/login.js` |
+| Editor de cards | `css/editor-card.css` | `js/editor-card.js` |
 
-Edite o HTML correspondente em `templates/paginas/`. Cada página herda `base.html`, define sua descrição e preenche o bloco `conteudo`:
+Os estilos e comportamentos de menu e rodapé foram copiados para cada página.
+Alterações comuns precisam ser aplicadas em cada arquivo. Não há CSS ou JS global.
+A ordem dos estilos anteriores foi preservada para manter a aparência.
 
-```html
-{% extends "base.html" %}
-{% set descricao = "Descrição da página." %}
-{% block conteudo %}
-<section class="secao container">
-    <h2>Conteúdo da página</h2>
-</section>
-{% endblock %}
-```
+`templates/base.html` mantém apenas a estrutura HTML e os blocos que cada página
+preenche. Menu e rodapé HTML continuam em `templates/componentes/`.
 
-## Alterar elementos compartilhados
+O editor utiliza também `js/enquadramento.js` e `js/pose-worker.js`, carregados
+sob demanda para o enquadramento da foto; esses módulos são exclusivos do editor.
 
-- Estrutura HTML, CSS e scripts carregados: `templates/base.html`.
-- Cabeçalho e aparência do menu: `templates/componentes/menu.html`.
-- Links e títulos do menu: `PAGINAS` em `backend/app.py`.
-- Rotas e dados das páginas: controller correspondente em `backend/controllers/`.
-- Consultas ao banco: `backend/models/`; coleta e processamento: `backend/services/`.
-- Rodapé: `templates/componentes/rodape.html`.
-- Aparência: `css/base.css` e `css/tema.css`.
-- Menu móvel e upload: `js/portal.js`.
-
-CSS e JavaScript permanecem em arquivos compartilhados. Separe arquivos específicos quando uma funcionalidade crescer o suficiente para justificar isso.
-
-## Abrir o site
-
-Na raiz do projeto:
+Para executar, na raiz do projeto:
 
 ```powershell
 .\venv\Scripts\python.exe -m backend.app
 ```
 
-Abra http://127.0.0.1:5000. Os HTMLs precisam ser renderizados pelo Flask. As URLs existentes continuam funcionando. Os templates não são publicados como arquivos.
-
-Notícias aponta para os comunicados oficiais da CBF. Jogos vêm do MySQL. Fotos enviadas ficam em `backend/uploads/`.
-
-## Melhorias incorporadas
-
-A interface inclui menu móvel compacto, histórico expansível e envio de fotos com prévias e seleção acumulada.
-
-O rodapé principal tem Ajuda, Suporte, Privacidade e Versão 1.0.0. Os botões abrem informações em janelas acessíveis, fechadas pelo botão ou pela tecla Escape. Suporte apresenta orientações de solução de problemas; não há canal de contato configurado.
-
-O elenco do jogo contra o Japão é mantido em `backend/dados/elenco_japao.json`.
-Cada atleta abre uma ficha própria; números, idades, fotos e biografias devem ser
-preenchidos nesse cadastro quando houver dados confirmados.
-
-## Papel da inicial e de Notícias
-
-A inicial mostra o próximo jogo cadastrado e um atalho para a página Notícias, onde fica o link para a CBF.
+Abra http://127.0.0.1:5000. A agenda lê `database/jogos_selecao_feminina.json`.

@@ -1,3 +1,4 @@
+// Recursos independentes desta página.
 // INICIAR RECURSOS DA PÁGINA
 iniciarMenu();
 
@@ -41,3 +42,4 @@ document.querySelectorAll('[data-abrir-dialogo]').forEach(botao => {
         }
     });
 });
+

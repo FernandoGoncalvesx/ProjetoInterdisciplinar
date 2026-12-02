@@ -1,9 +1,14 @@
 {% extends "base.html" %}
-{% set descricao = "Publicações sobre a Seleção Brasileira Feminina." %}
-{% block recursos_pagina %}
-<link rel="stylesheet" href="/css/noticias.css"><script src="/js/noticias.js" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close" />
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/noticias.css?v=paginas1">
 {% endblock %}
+{% block recursos_pagina %}
+<script src="/js/noticias.js?v=paginas1" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close">
+{% endblock %}
+
+{% set descricao = "Publicações sobre a Seleção Brasileira Feminina." %}
+
 {% block conteudo %}
 <section class="secao container" aria-labelledby="noticias-titulo">
 <div class="secao-cabecalho"><h2 id="noticias-titulo">Notícias</h2></div>

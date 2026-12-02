@@ -1,20 +1,18 @@
 {% extends "base.html" %}
-{% set descricao = "Transforme sua foto em um card personalizado." %}
-{% block recursos_pagina %}
-<link rel="stylesheet" href="/css/editor-card.css?v=5">
-{% if session.usuario_id %}
-<script src="/js/editor-card.js?v=16" defer></script>
-<script src="/js/fotos.js" defer></script>
-{% else %}<script src="/js/aviso-login.js" defer></script>{% endif %}
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/editor-card.css?v=sem-fechar1">
 {% endblock %}
+{% block recursos_pagina %}
+<script src="/js/editor-card.js?v=sem-fechar1" defer></script>
+{% endblock %}
+
+{% set descricao = "Transforme sua foto em um card personalizado." %}
+
 {% block conteudo %}
 {% if not session.usuario_id %}
 <section class="container secao">
-    <div id="aviso-login-card" class="card" aria-labelledby="aviso-login-titulo">
-        <div class="dialogo-cabecalho">
-            <h2 id="aviso-login-titulo">Crie seu card</h2>
-            <button id="fechar-aviso-login" type="button" aria-label="Fechar aviso de login" hidden>Fechar</button>
-        </div>
+    <div class="card" aria-labelledby="aviso-login-titulo">
+        <h2 id="aviso-login-titulo">Crie seu card</h2>
         <p>Entre ou crie uma conta para enviar sua foto e personalizar seu card.</p>
         <a class="botao" href="{{ url_for('autenticacao.pagina') }}">Clique aqui para entrar ou criar conta</a>
     </div>

@@ -1,4 +1,11 @@
 {% extends "base.html" %}
+{% block estilos_adicionais %}
+<link rel="stylesheet" href="/css/elenco.css?v=paginas1">
+{% endblock %}
+{% block recursos_pagina %}
+<script src="/js/elenco.js?v=paginas1" defer></script>
+{% endblock %}
+
 {% set descricao = "Jogadoras relacionadas ao próximo jogo da Seleção Brasileira contra o Japão." %}
 {% block conteudo %}
 <section class="secao container" aria-labelledby="elenco-titulo">

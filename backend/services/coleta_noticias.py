@@ -1,10 +1,13 @@
 
 import hashlib
+import re
+from datetime import datetime, timezone, timedelta
+from urllib.parse import urljoin, urlparse
 import logging
 import mimetypes
 from pathlib import Path
 
-from backend.models.noticia import noticia_existe, salvar_se_nova, timer_busca
+from backend.models.noticia import noticia_existe, salvar_se_nova, timer_busca, preparar_noticias, registrar_coleta
 
 from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
@@ -45,15 +48,16 @@ def _baixar_imagem(page, imagem_url):
 
 
 def crawler_noticias ():
+    preparar_noticias()
     #Verifica se a última busca não foi feita recentemente
-    #Bloqueia requisições múltiplas e mantem o banco de dados atualizado a cada 7 dias
+    #Bloqueia requisições múltiplas e mantem o banco de dados atualizado a cada hora
     if(timer_busca() == False):
-        return {"mensagem": "As notícias já estão atualizadas. Dentro de 7 dias elas serão atualizadas novamente"}
+        return {"mensagem": "As notícias já estão atualizadas. Uma nova coleta será permitida após uma hora"}
     
     #Seta os valores padrões para a busca inicial de links das notícias
     url_noticias = 'https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina-principal'
-    pref_links = '/selecao-brasileira/noticias/selecao-feminina-principal/a'
-    seletor_links = f'a[href^="{pref_links}"]'
+    pref_links = '/selecao-brasileira/noticias/'
+    seletor_links = f'a[href^="{pref_links}"][href*="selecao-feminina-principal/"]'
 
     with sync_playwright() as playwright:
         #Lança o navegador em modo headless
@@ -68,15 +72,24 @@ def crawler_noticias ():
             )
 
             #Percorre cada link para extrair os dados da notícia, como título, autor, imagem e texto
+            links = [link for link in links if 'selecao-feminina-principal/' in link]
+            if not links:
+                raise ValueError("Nenhuma matéria da seleção feminina encontrada na CBF.")
             for link in links:
-                page.goto("https://www.cbf.com.br" + link, wait_until="domcontentloaded", timeout=30000)
+                fonte_url = urljoin("https://www.cbf.com.br", link)
+                if urlparse(fonte_url).hostname != "www.cbf.com.br":
+                    continue
+                page.goto(fonte_url, wait_until="domcontentloaded", timeout=30000)
 
                 page.wait_for_selector('h1', timeout=15000)
                 titulo = page.locator('h1').evaluate_all(
                             "(elementos) => [...new Set(elementos.map(a => a.textContent))]"
                         )[0].strip()
-                if noticia_existe(titulo):
-                    continue
+                data_meta = page.locator('meta[property="article:published_time"], time[datetime]').first
+                data_texto = None
+                if data_meta.count():
+                    data_texto = data_meta.get_attribute('content') or data_meta.get_attribute('datetime')
+                publicado_em = extrair_data_publicacao(data_texto, page.locator('body').inner_text())
 
                 page.wait_for_selector('div[class*="body-content-article"] > p:not(:has(img))', timeout=15000)
                 textos = page.locator('div[class*="body-content-article"] > p:not(:has(img))').evaluate_all(
@@ -99,7 +112,30 @@ def crawler_noticias ():
                     "(elementos) => [...new Set(elementos.map(a => a.textContent))]"
                 )[0].strip()
 
-                salvar_se_nova(titulo, autor, imagem_url, texto_noticia)
+                salvar_se_nova(titulo, autor, imagem_url, texto_noticia, publicado_em, fonte_url)
         finally:
             browser.close()
+        registrar_coleta()
         return {"mensagem": "Crawler finalizado e notícias salvas no banco de dados."}
+
+
+def extrair_data_publicacao(valor, texto):
+    if valor:
+        try:
+            data = datetime.fromisoformat(valor.replace("Z", "+00:00"))
+            if data.tzinfo:
+                data = data.astimezone(timezone(timedelta(hours=-3))).replace(tzinfo=None)
+            return data
+        except ValueError:
+            pass
+    encontrado = re.search(r"\b(\d{2}/\d{2}/\d{4})\s*-\s*(\d{2}:\d{2})", texto)
+    if encontrado:
+        try:
+            return datetime.strptime(" ".join(encontrado.groups()), "%d/%m/%Y %H:%M")
+        except ValueError:
+            pass
+    return None
+
+
+if __name__ == "__main__":
+    print(crawler_noticias())

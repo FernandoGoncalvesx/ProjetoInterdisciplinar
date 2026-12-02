@@ -123,11 +123,19 @@ class ValidacaoTest(unittest.TestCase):
         from backend.services import recorte_pessoa as servico
         imagem = Image.new("RGBA", (400, 600), (0, 0, 0, 0))
         imagem.paste((255, 0, 0, 255), (100, 50, 300, 550))
-        modulo = SimpleNamespace(new_session=MagicMock(return_value=object()), remove=MagicMock(return_value=imagem))
-        with patch.dict("sys.modules", {"rembg": modulo}), patch.object(servico, "_sessao", None), patch.dict("os.environ", {"REMBG_MODEL": "birefnet-portrait"}):
+        sessao = SimpleNamespace(
+            inner_session=SimpleNamespace(get_providers=lambda: ["CPUExecutionProvider"]),
+            predict=MagicMock(return_value=[imagem.getchannel("A")]),
+        )
+        def remover(foto, session, **kwargs):
+            session.predict(foto)
+            return imagem
+        modulo = SimpleNamespace(new_session=MagicMock(return_value=sessao), remove=MagicMock(side_effect=remover))
+        with patch.dict("sys.modules", {"rembg": modulo}), patch.object(servico, "_sessao", None), patch.dict("os.environ", {"REMBG_DEVICE": "cpu"}):
             png = servico.recortar_pessoa(imagem)
             modulo.new_session.assert_called_once_with("birefnet-portrait", providers=["CPUExecutionProvider"])
             self.assertTrue(modulo.remove.call_args.kwargs["decontaminate"])
+            sessao.predict.assert_called_once_with(imagem)
             resultado = Image.open(io.BytesIO(png))
             self.assertEqual(resultado.size, (212, 512))
             self.assertEqual(resultado.mode, "RGBA")

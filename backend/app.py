@@ -1,3 +1,4 @@
+import logging
 import os
 import secrets
 from pathlib import Path
@@ -61,4 +62,20 @@ def envio_grande(erro):
 
 
 if __name__ == "__main__":
+    class FiltroAvisoDesenvolvimento(logging.Filter):
+        def filter(self, record):
+            aviso = (
+                "WARNING: This is a development server. Do not use it in a production"
+                " deployment. Use a production WSGI server instead."
+            )
+            mensagem = record.getMessage()
+            if aviso in mensagem:
+                record.msg = "\n".join(
+                    linha for linha in mensagem.splitlines() if aviso not in linha
+                )
+                record.args = ()
+            return bool(record.getMessage())
+
+    logging.getLogger("werkzeug").addFilter(FiltroAvisoDesenvolvimento())
+    print("Iniciando o Portal da Seleção Feminina Brasileira...")
     app.run(port=5000)

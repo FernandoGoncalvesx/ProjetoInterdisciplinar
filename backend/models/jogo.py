@@ -1,20 +1,26 @@
 from datetime import datetime, timedelta, timezone
-from backend.models.banco import conectar_banco
+import json
+from pathlib import Path
 
 FUSO = timezone(timedelta(hours=-3))
 
 
 def listar_jogos():
-    with conectar_banco() as conexao:
-        with conexao.cursor(dictionary=True) as cursor:
-            agora = datetime.now(FUSO).replace(tzinfo=None)
-            cursor.execute("""SELECT * FROM proximos_jogos
-                WHERE data >= %s ORDER BY data LIMIT 50""",
-                (agora,))
-            futuros = cursor.fetchall()
-            cursor.execute("""SELECT * FROM proximos_jogos
-                WHERE data < %s ORDER BY data DESC LIMIT 50""", (agora,))
-            return futuros + cursor.fetchall()
+    caminho = Path(__file__).resolve().parents[2] / "database" / "jogos_selecao_feminina.json"
+    registros = json.loads(caminho.read_text(encoding="utf-8"))
+    partidas = []
+    for registro in registros:
+        primeiro, segundo = registro["jogo"].split(" x ", 1)
+        placar = registro["placar"]
+        gols = [int(valor) for valor in placar.split(" x ")] if placar else [None, None]
+        partidas.append(dict(
+            data=datetime.strptime(registro["data"], "%Y-%m-%d"),
+            sem_horario=True, mandante=primeiro, visitante=segundo,
+            placar_mandante=gols[0], placar_visitante=gols[1],
+            estadio=registro["local"], competicao=None, minuto=None,
+            atualizado_em=None, situacao="FT" if placar else "TBD",
+        ))
+    return partidas
 
 
 def agrupar_jogos(partidas):
@@ -25,7 +31,7 @@ def agrupar_jogos(partidas):
     grupos = {"proximos": [], "historico": []}
     for partida in partidas:
         situacao = partida.get("situacao")
-        atual = partida["data"] >= agora or (situacao in ao_vivo and partida["data"] >= hoje)
+        atual = (partida["data"] >= hoje if partida.get("sem_horario") else partida["data"] >= agora) or (situacao in ao_vivo and partida["data"] >= hoje)
         destino = "proximos" if atual and situacao not in encerrados else "historico"
         grupos[destino].append(partida)
     grupos["proximos"].sort(key=lambda jogo: jogo["data"])

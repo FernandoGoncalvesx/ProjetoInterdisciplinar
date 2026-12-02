@@ -12,9 +12,7 @@ PASTA_PROJETO = Path(__file__).resolve().parents[2]
 def conectar_banco():
     # Por padrão, variáveis já definidas no ambiente têm prioridade sobre o arquivo.
     load_dotenv(PASTA_PROJETO / ".env")
-    senha = os.getenv("DB_PASSWORD")
-    if not senha:
-        raise ValueError("Preencha DB_PASSWORD no arquivo .env na raiz do projeto.")
+    senha = os.getenv("DB_PASSWORD") or ""
 
     # Cada chamada abre uma conexão própria; o código chamador deve fechá-la após o uso.
     return mysql.connector.connect(

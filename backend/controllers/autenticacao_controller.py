@@ -36,7 +36,7 @@ def pagina_conta():
 def entrar():
     nome_usuario = request.form.get("nome_usuario", "").strip()
     senha = request.form.get("senha", "")
-    if not nome_usuario or len(nome_usuario) > 254 or not senha or len(senha) > 1024:
+    if not nome_usuario or len(nome_usuario) > 254 or len(senha) > 1024:
         flash("Confira o nome de usuário e a senha.")
         return pagina_conta()
 

@@ -1,4 +1,5 @@
 import base64
+from time import perf_counter
 from flask import Blueprint, current_app, jsonify, request, session, url_for
 from backend.models.foto import MAX_BYTES, FotoInvalida, RecorteIndisponivel
 from backend.services.validacao_imagem import validar_imagem
@@ -23,7 +24,13 @@ def processar():
         return jsonify(mensagem="Selecione exatamente uma foto."), 400
     try:
         foto = validar_imagem(arquivos[0][1].read(MAX_BYTES + 1))
-        png = recortar_pessoa(foto.imagem)
+        inicio_recorte = perf_counter()
+        print('[BiRefNet] Iniciando recorte...', flush=True)
+        try:
+            png = recortar_pessoa(foto.imagem)
+        finally:
+            tempo_recorte = perf_counter() - inicio_recorte
+            print(f'[BiRefNet] Tempo da tentativa de recorte: {tempo_recorte:.2f} segundos', flush=True)
         resposta = jsonify(
             recorte="data:image/png;base64," + base64.b64encode(png).decode("ascii"),
             avisos=foto.avisos,

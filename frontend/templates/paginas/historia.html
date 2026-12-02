@@ -64,6 +64,7 @@
                 {% endfor %}
             </div>
         </section>
+<<<<<<< HEAD
 
         <section class="secao-historia" aria-labelledby="atletas">
             <h2 id="atletas" tabindex="-1">
@@ -83,6 +84,20 @@
                     <p>{{ atleta.destaque }}</p>
                 </div>
                 {% endfor %}
+=======
+        <section class="secao container" aria-labelledby="atletas">
+            <div class="secao-cabecalho"><h2 id="elenco-titulo">Atletas históricas</h2></div>
+            <div class="elenco-grade elenco-selecao">
+            {% for atleta in jogadoras %}
+            <a class="card atleta-card atleta-link" href="/Telas/elenco/{{ loop.index }}.html" aria-label="Ver ficha de {{ atleta.nome }}">
+                <span class="atleta-numero">{{ atleta.numero_camisa if atleta.numero_camisa else "—" }}</span>
+                <div class="atleta-conteudo">
+                    <h3>{{ atleta.nome }}</h3>
+                    <p>{{ atleta.posicao }}</p>
+                </div>
+            </a>
+            {% endfor %}
+>>>>>>> 8f539be3426b1727754f3ae4a743399f198032ff
             </div>
         </section>
 

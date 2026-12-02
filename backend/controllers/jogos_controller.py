@@ -1,5 +1,4 @@
 from flask import Blueprint, current_app, render_template
-from mysql.connector import Error as ErroBanco
 from backend.models.jogo import agrupar_jogos, listar_jogos
 
 jogos = Blueprint("jogos", __name__)
@@ -8,8 +7,8 @@ jogos = Blueprint("jogos", __name__)
 def contexto_jogos():
     try:
         return agrupar_jogos(listar_jogos())
-    except (ErroBanco, ValueError):
-        current_app.logger.warning("Consulta de jogos indisponível. Confira MySQL e a preparação do schema.")
+    except (OSError, ValueError, KeyError, TypeError):
+        current_app.logger.warning("Consulta de jogos indisponível. Confira o arquivo JSON da agenda.")
         return dict(proximos=[], historico=[], banco_indisponivel=True)
 
 

@@ -7,8 +7,9 @@
     <title>{{ paginas[pagina] }} | Seleção Feminina Brasileira</title>
     <link rel="icon" href="/assets/favicon.ico?v=2">
     <link rel="stylesheet" href="/css/base.css">
-    <script src="/js/portal.js" defer></script>
     <link rel="stylesheet" href="/css/tema.css">
+    {% block estilos_adicionais %}{% endblock %}
+    <script src="/js/portal.js" defer></script>
     {% block recursos_pagina %}{% endblock %}
 </head>
 <body>
@@ -17,7 +18,7 @@
     {% include "componentes/menu.html" %}
     <main id="conteudo" tabindex="-1">
         <!-- TOPO COMPARTILHADO -->
-        {% if pagina != 'index.html' %}
+        {% if pagina != 'index.html' and not hero_customizado %}
         <section class="hero pagina-hero">
             <div class="container">
                 <h1>{% block titulo_pagina %}{{ paginas[pagina] }}{% endblock %}</h1>

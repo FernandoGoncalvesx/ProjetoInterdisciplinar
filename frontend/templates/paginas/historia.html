@@ -26,14 +26,19 @@
             <h2 id="conquistas" tabindex="-1">Títulos e conquistas</h2>
             <ul>{% for titulo in historia.titulos_conquistas %}<li>{{ titulo }}</li>{% endfor %}</ul>
         </section>
-        <section aria-labelledby="atletas">
-            <h2 id="atletas" tabindex="-1">Atletas históricas</h2>
-            {% for atleta in historia.icones_do_esporte %}
-            <details>
-                <summary>{{ atleta.nome }} · {{ atleta.posicao }}</summary>
-                <p>{{ atleta.destaque }}</p>
-            </details>
+        <section class="secao container" aria-labelledby="atletas">
+            <div class="secao-cabecalho"><h2 id="elenco-titulo">Atletas históricas</h2></div>
+            <div class="elenco-grade elenco-selecao">
+            {% for atleta in jogadoras %}
+            <a class="card atleta-card atleta-link" href="/Telas/elenco/{{ loop.index }}.html" aria-label="Ver ficha de {{ atleta.nome }}">
+                <span class="atleta-numero">{{ atleta.numero_camisa if atleta.numero_camisa else "—" }}</span>
+                <div class="atleta-conteudo">
+                    <h3>{{ atleta.nome }}</h3>
+                    <p>{{ atleta.posicao }}</p>
+                </div>
+            </a>
             {% endfor %}
+            </div>
         </section>
         <section aria-labelledby="fontes">
             <h2 id="fontes" tabindex="-1">Fontes</h2>

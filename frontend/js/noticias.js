@@ -8,11 +8,9 @@
             try {
                 const resposta = await fetch('/api/crawler');
                 if (!resposta.ok) throw new Error('Falha na coleta: ' + resposta.status);
-                await carregarNoticias();
             }
             catch (erro) {
                 console.error('Erro ao acessar api crawler: ' + erro);
-                document.getElementById('noticias-status').textContent = 'Não foi possível atualizar pela CBF. As notícias já salvas continuam disponíveis.';
             }
         }
 
@@ -30,29 +28,9 @@
             });
         }
 
-        // Busca todas as notícias na API Flask.
-        async function carregarNoticias() {
-            try {
-                const resposta = await fetch('/api/noticias');
-
-                if (!resposta.ok) {
-                    throw new Error('Erro ao acessar api de notícias: ' + resposta.status);
-                }
-
-                noticias = await resposta.json();
-
-                renderizarNoticias();
-                document.getElementById('noticias-status').textContent = 'Notícias atualizadas.';
-
-            } catch (erro) {
-                console.error('Erro ao carregar notícias:', erro);
-                document.getElementById('noticias-status').textContent = 'Não foi possível carregar as notícias. Tente novamente.';
-            }
-        }
-
         function renderizarNoticias() {
             if (noticias.length === 0) {
-                listaNoticias.textContent = 'Nenhuma notícia publicada no momento.';
+                listaNoticias.textContent = 'Nenhuma notícia disponível. Volte em instantes';
                 return;
             }
 
@@ -148,15 +126,12 @@
             }
         });
 
-        if (noticias.length) renderizarNoticias();
-        const atualizar = document.getElementById('atualizar-noticias');
-        atualizar.hidden = false;
-        atualizar.addEventListener('click', async () => {
-            atualizar.disabled = true;
-            document.getElementById('noticias-status').textContent = 'Atualizando notícias…';
-            try { await crawlerNoticias(); }
-            finally { atualizar.disabled = false; atualizar.focus({preventScroll:true}); }
-        });
+        
+        crawlerNoticias(); 
+
+        if (noticias.length){
+             renderizarNoticias();
+        }
     }
 
 })();

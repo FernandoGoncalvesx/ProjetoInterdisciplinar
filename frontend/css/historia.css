@@ -1,0 +1,373 @@
+/* PÁGINA DE HISTÓRIA - VERSÃO COMPLETA */
+
+/* Hero Section */
+.historia-hero {
+    background: linear-gradient(135deg, #003b1e 0%, #00793a 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0 100px;
+}
+
+/* Menu de Navegação Horizontal Sticky */
+.menu-navegacao-historia {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: white;
+    border: 3px solid #00793a;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 24px rgba(0, 59, 30, 0.2);
+    position: sticky;
+    top: 110px;
+    z-index: 5;
+}
+
+.menu-navegacao-historia .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 12px;
+    background: rgba(0, 121, 58, 0.05);
+    border: 2px solid transparent;
+    color: #10291a;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.menu-navegacao-historia .nav-item:hover {
+    background: #00793a;
+    color: white;
+    border-color: #FFD700;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 121, 58, 0.3);
+}
+
+.menu-navegacao-historia .nav-icone {
+    font-size: 1.4rem;
+}
+
+/* Conteúdo Principal */
+.conteudo-historia {
+    max-width: 100%;
+}
+
+.secao-historia {
+    margin-bottom: 70px;
+    scroll-margin-top: 180px;
+}
+
+.secao-historia h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 30px;
+    background: linear-gradient(135deg, #003b1e, #00793a);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 6px 20px rgba(0, 121, 58, 0.3);
+}
+
+.secao-icone {
+    font-size: 1.8rem;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 50px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #00793a, #FFD700);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-marcador {
+    position: absolute;
+    left: -38px;
+    top: 10px;
+    width: 18px;
+    height: 18px;
+    background: #FFD700;
+    border: 4px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #00793a;
+}
+
+.timeline-conteudo {
+    background: #fffef8;
+    border: 1px solid #ece3a8;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0, 59, 30, 0.1);
+    transition: all 0.3s ease;
+}
+
+.timeline-conteudo:hover {
+    transform: translateX(8px);
+    box-shadow: 0 12px 32px rgba(0, 59, 30, 0.2);
+}
+
+.timeline-periodo {
+    display: inline-block;
+    padding: 8px 20px;
+    background: #003b1e;
+    color: white;
+    font-weight: 900;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+.timeline-conteudo h3 {
+    color: #003b1e;
+    margin-bottom: 14px;
+    font-size: 1.4rem;
+}
+
+.timeline-conteudo p {
+    line-height: 1.8;
+    color: #3f5a4b;
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+/* Conquistas Grid */
+.conquistas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.conquista-card {
+    display: flex;
+    align-items: start;
+    gap: 18px;
+    padding: 26px;
+    background: #fffef8;
+    border: 1px solid #ece3a8;
+    border-left: 5px solid #00793a;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 59, 30, 0.1);
+    transition: all 0.3s ease;
+}
+
+.conquista-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 59, 30, 0.2);
+    border-left-color: #FFD700;
+}
+
+.conquista-icone {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+}
+
+.conquista-card p {
+    margin: 0;
+    font-weight: 700;
+    color: #10291a;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+/* Atletas Históricas */
+.atletas-grid {
+    display: grid;
+    gap: 28px;
+}
+
+.atleta-historica {
+    padding: 32px;
+    background: #fffef8;
+    border: 1px solid #ece3a8;
+    border-top: 5px solid #00793a;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 59, 30, 0.1);
+    transition: all 0.3s ease;
+}
+
+.atleta-historica:hover {
+    transform: translateX(10px);
+    box-shadow: 0 16px 40px rgba(0, 59, 30, 0.2);
+    border-top-color: #FFD700;
+}
+
+.atleta-historica-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 18px;
+}
+
+.atleta-historica-avatar {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #003b1e, #00793a);
+    color: white;
+    font-size: 2rem;
+    font-weight: 900;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 6px 20px rgba(0, 121, 58, 0.3);
+    flex-shrink: 0;
+}
+
+.atleta-historica h3 {
+    margin: 0 0 10px 0;
+    color: #003b1e;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.atleta-posicao-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: #FFD700;
+    color: #003b1e;
+    font-size: 0.9rem;
+    font-weight: 900;
+    border-radius: 20px;
+}
+
+.atleta-historica p {
+    line-height: 1.8;
+    margin: 0;
+    font-size: 1.05rem;
+    color: #3f5a4b;
+}
+
+/* Fontes */
+.fontes-lista {
+    display: grid;
+    gap: 18px;
+}
+
+.fonte-item {
+    padding: 24px;
+    background: #fffef8;
+    border: 1px solid #ece3a8;
+    border-left: 5px solid #002776;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 59, 30, 0.1);
+    transition: all 0.3s ease;
+}
+
+.fonte-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 12px 32px rgba(0, 39, 118, 0.15);
+}
+
+.fonte-referencia {
+    margin: 0 0 14px 0;
+    color: #10291a;
+    line-height: 1.7;
+    font-size: 1.02rem;
+}
+
+.fonte-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #002776;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 8px 16px;
+    background: rgba(0, 39, 118, 0.05);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.fonte-link:hover {
+    background: #00793a;
+    color: white;
+    transform: translateX(4px);
+}
+
+/* Botão Voltar ao Topo */
+.voltar-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: #00793a;
+    color: white;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 12px;
+    margin-top: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 121, 58, 0.3);
+    font-size: 1.05rem;
+}
+
+.voltar-topo:hover {
+    background: #FFD700;
+    color: #003b1e;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(255, 215, 0, 0.5);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .menu-navegacao-historia {
+        gap: 10px;
+        padding: 16px;
+    }
+    
+    .menu-navegacao-historia .nav-item {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .timeline {
+        padding-left: 35px;
+    }
+    
+    .timeline::before {
+        left: 10px;
+    }
+    
+    .timeline-marcador {
+        left: -28px;
+    }
+    
+    .conquistas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .atleta-historica-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-navegacao-historia .nav-item span:last-child {
+        display: none;
+    }
+    
+    .menu-navegacao-historia .nav-item {
+        padding: 12px;
+    }
+}

@@ -3,12 +3,25 @@
 Portal em Flask organizado em MVC, com autenticação, notícias, elenco, agenda, história e editor de cards. As páginas herdam `base.html`, com menu e rodapé compartilhados em componentes. Jinja2 exibe os dados dos jogos. CSS e JavaScript são compartilhados; não há etapa de build nem dependência de Bootstrap.
 
 ## Preparação e execução
+Abra o terminal powershell no local que deseja iniciar o projeto, execute o seguinte comando:
+
+```powershell
+git clone https://github.com/FernandoGoncalvesx/ProjetoInterdisciplinar.git 
+```
+
+Em seguida, siga os passos desse video para instalar e inicar o XAMPP com o MySQL e o Apache: https://www.youtube.com/watch?v=i_ypCik4VX0
+
+Abra o administrador do SQL no XAMPP e importe o arquivo 'schema' da pasta 'Database' do repositório.  
 
 Na raiz do projeto, no PowerShell, crie o ambiente somente se ainda não existir:
 
 ```powershell
-python -m venv venv
+py -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m playwright install chromium
+.\venv\Scripts\python.exe -m backend.models.banco
+.\venv\Scripts\python.exe -m backend.contas migrar
+.\venv\Scripts\python -m backend.jogos preparar-banco
 .\venv\Scripts\waitress-serve.exe --host=127.0.0.1 --port=8081 backend.app:app
 ```
 
@@ -26,7 +39,7 @@ Para desenvolvimento local também é possível usar:
 .\venv\Scripts\python.exe -m backend.app
 ```
 
-Nesse caso, abra http://127.0.0.1:5000. O modo de depuração fica desativado. Apache e túnel são opcionais; consulte [INICIAR_SERVIDOR.md](INICIAR_SERVIDOR.md).
+Nesse caso, abra http://127.0.0.1:5000. O modo de depuração fica desativado. Apache e túnel são opcionais.
 
 ## Estrutura
 
@@ -63,16 +76,6 @@ Sucesso retorna status 200 com `mensagem` e `arquivos`. Erros retornam JSON com 
 
 Consulte [database/README.md](database/README.md). O schema preserva usuários, jogadoras, notícias, próximos jogos e suas três tabelas de relacionamento. Não há comandos de exclusão de tabelas ou registros.
 
-Crie um `.env` na raiz, sem substituir uma configuração existente:
-
-```dotenv
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=preencha_localmente
-DB_NAME=projeto_interdisciplinar
-```
-
 Execute `database/schema.sql` no MySQL e verifique a conexão:
 
 ```powershell
@@ -87,15 +90,13 @@ A página de jogos lê as partidas cadastradas no MySQL. Para acrescentar campos
 
 As notícias são lidas do MySQL em `/Telas/noticias.html` e `/api/noticias`.
 O coletor da CBF usa a estrutura atual e salva imagens em `frontend/assets/noticias/`.
-Com o banco configurado, execute na raiz:
+Com o banco configurado, execute na raiz os seguintes comandos para fazer a busca manualmente:
 
 ```powershell
-.\venv\Scripts\python.exe -m playwright install chromium
 .\venv\Scripts\python.exe -m backend.services.coleta_noticias
 ```
 
-Instale antes as dependências de `requirements.txt`. Ao abrir a página, o JavaScript mostra as notícias salvas. O botão Atualizar notícias chama `/api/crawler`
-e consulta a lista novamente após a coleta. O comando acima também permite coleta manual.
+Instale antes as dependências de `requirements.txt`. Ao abrir a página, o JavaScript mostra as notícias salvas e chama `/api/crawler`.
 A apresentação usa os templates compartilhados, com leitura em diálogo e alternativa
 sem JavaScript. Os antigos `back_end/Servidor.py` e `front_end/js/script.js` foram
 substituídos pela aplicação `backend.app` e pelos scripts em `frontend/js/`.

@@ -6,4 +6,5 @@ historia = Blueprint("historia", __name__)
 
 @historia.get("/Telas/historia.html")
 def pagina():
-    return render_template("paginas/historia.html", pagina="Telas/historia.html", historia=carregar_historia())
+    return render_template("paginas/historia.html", pagina="Telas/historia.html", 
+                         historia=carregar_historia(), hero_customizado=True)
